@@ -28,3 +28,5 @@ add_custom_command(TARGET CinematicPaths POST_BUILD
   COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_SOURCE_DIR}/vdf/Build-VDF.ps1"
           "$<TARGET_FILE:CinematicPaths>" "${CMAKE_BINARY_DIR}"
   VERBATIM)
+
+target_link_options(CinematicPaths PRIVATE /NODEFAULTLIB:UnionApi.lib)
